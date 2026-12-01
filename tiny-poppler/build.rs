@@ -643,7 +643,7 @@ fn emit_homebrew_search_hint(formula: &str) {
 }
 
 fn emit_zlib_stupid_names(search_path: &PathBuf) {
-    let pattern = ["zs", "zlibstatic", "zlib", "z"];
+    let pattern = ["libzs", "zs", "zlibstatic", "zlib", "z"];
 
     for name in pattern {
         let full_path = search_path.join(format!("{}.lib", name));
