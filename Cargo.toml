@@ -12,7 +12,6 @@ edition = "2024"
 authors = ["noaione <noaione@n4o.xyz>"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/noaione/npdf"
-homepage = "https://github.com/noaione/npdf"
 rust-version = "1.88.0"
 
 [workspace.dependencies]
