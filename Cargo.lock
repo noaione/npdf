@@ -711,6 +711,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jpegli-bridge"
+version = "0.0.4"
+source = "git+https://github.com/noaione/jixelli-python.git?rev=0b54e1bae725ee2fafbdda845c8f09de4be823e0#0b54e1bae725ee2fafbdda845c8f09de4be823e0"
+dependencies = [
+ "cc",
+ "cmake",
+ "thiserror",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.106"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -888,12 +898,12 @@ dependencies = [
  "flate2",
  "hex",
  "inquire",
+ "jpegli-bridge",
  "lopdf",
  "mangacolor",
  "num_cpus",
  "rayon",
  "sha2",
- "simple-jpegli-enc",
  "thiserror",
  "tiny-poppler",
 ]
@@ -1286,15 +1296,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
-name = "simple-jpegli-enc"
-version = "0.1.0"
-dependencies = [
- "cc",
- "cmake",
- "thiserror",
-]
-
-[[package]]
 name = "smallvec"
 version = "1.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1400,9 +1401,9 @@ dependencies = [
  "cc",
  "cmake",
  "glob",
+ "jpegli-bridge",
  "png",
  "rayon",
- "simple-jpegli-enc",
  "thiserror",
  "tiff",
  "walkdir",

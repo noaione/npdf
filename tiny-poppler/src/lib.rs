@@ -15,12 +15,12 @@ pub use ffi::{
     ImageType, PageInfo, PdfCropMode, PdfImageColorSpace, PdfMatrix, PdfPoint, PdfRect,
     ZeroWidthLineMode,
 };
+pub use jpegli_bridge::ColorSpace as JpegColorType;
+use jpegli_bridge::{JpegConfig, JpegError};
 use png::Encoder;
 pub use png::{BitDepth as PngBitDepth, ColorType as PngColorType};
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefMutIterator, ParallelIterator};
 use rayon::slice::{ParallelSlice, ParallelSliceMut};
-pub use simple_jpegli_enc::ColorSpace as JpegColorType;
-use simple_jpegli_enc::{JpegEncoder, JpegError};
 pub use sink::{
     EncodedExportedImage, ImageSinkError, ImageSinkOptions, PngCompression, TiffCompression,
     TiffDeflateLevel, sink_exported_image,
@@ -866,7 +866,7 @@ fn strip_spot_channels(pixels: &[u8], components: usize) -> Vec<u8> {
     base
 }
 
-/// Encode raw pixel data into JPEG format using the `simple_jpegli_enc` crate.
+/// Encode raw pixel data into JPEG format using `jpegli-redux`.
 ///
 /// # Errors
 /// Returns `RenderError::InvalidJpegDimension` if the provided width or height
@@ -892,9 +892,13 @@ pub fn encode_jpeg(
             value: height,
         })?;
 
-    let encoder = JpegEncoder::new().quality(quality);
-    let buffer = encoder.encode(pixels, width_u16, height_u16, colorspace, Some((dpi, dpi)))?;
-    Ok(buffer)
+    let mut config = JpegConfig::new(u32::from(width_u16), u32::from(height_u16))
+        .with_color_space(colorspace)
+        .with_quality(quality.clamp(1, 100))
+        .with_progressive_search(true) // jpegtran optimization
+        .with_progressive_level(2);
+    config.dpi = Some((dpi, dpi));
+    Ok(config.encode_u8(pixels)?.data)
 }
 
 /// A fast CMYK -> RGB conversion function based on Python Pillow's implementation.

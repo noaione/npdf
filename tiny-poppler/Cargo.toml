@@ -18,16 +18,16 @@ exclude = [
 thiserror.workspace = true
 rayon.workspace = true
 
-simple-jpegli-enc = { path = "../simple-jpegli-enc" }
+jpegli-bridge.workspace = true
 png.workspace = true
 tiff.workspace = true
 
 [features]
 default = []
-asan = ["simple-jpegli-enc/asan"]
-lsan = ["simple-jpegli-enc/lsan"]
-tsan = ["simple-jpegli-enc/tsan"]
-ubsan = ["simple-jpegli-enc/ubsan"]
+asan = ["jpegli-bridge/asan"]
+lsan = ["jpegli-bridge/lsan"]
+tsan = ["jpegli-bridge/tsan"]
+ubsan = ["jpegli-bridge/ubsan"]
 
 [build-dependencies]
 cc.workspace = true

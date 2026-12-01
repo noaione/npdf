@@ -81,7 +81,7 @@ currently, the way this is implemented is that the main thread will parse the PD
 since i don't think poppler's `PDFDoc` is thread-safe *yet* to allow sharing between threads.
 
 when using `--force-cmyk` option, the exported file would use JPEG format instead as PNG does not support CMYK color mode.<br />
-this is powered with [`jpegli`/`libjxl`](https://github.com/libjxl/libjxl) via [`simple-jpegli-enc`](https://github.com/noaione/npdf/tree/master/simple-jpegli-enc) crate.
+this is powered by [`jpegli-redux`](https://github.com/Galaxy4594/jpegli-redux) through the [`jpegli-bridge`](https://github.com/noaione/jixelli-python/tree/master/crates/jpegli-bridge) crate.
 
 you can also use the `--cmyk-png` option to use CMYK as rendering color mode but still export as PNG (with color conversion to RGB/Gray).
 
@@ -145,5 +145,6 @@ GPL-3.0-or-later as the poppler/xpdf library is licensed in GPL
 ## acknowledgements
 
 - thanks to the [poppler/xpdf](https://poppler.freedesktop.org/) project for their great rendering library for PDF files.
-- the [libjxl](https://github.com/libjxl/libjxl) project for the great JPEG compression library (especially the jpegli bridge).
+- the [jpegli-redux](https://github.com/Galaxy4594/jpegli-redux) project for its maintained JPEG encoder fork.
+- the [jixelli-python](https://github.com/noaione/jixelli-python) project for the Rust encoder bridge.
 - the [lopdf](https://github.com/J-F-Liu/lopdf) project for their PDF manipulation library.

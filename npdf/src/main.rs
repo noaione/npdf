@@ -141,19 +141,19 @@ fn cmd_show_version_info() -> Result<()> {
         );
     }
 
-    let jxl_version = simple_jpegli_enc::get_version();
-    if let Some(sha_commit) = jxl_version.git_sha() {
+    let jpegli_version = jpegli_bridge::get_version();
+    if let Some(sha_commit) = jpegli_version.git_sha {
         cprintln!(
-            "<s>libjxl</s> version: {}+g{} (jpegli backend, compat {})",
-            jxl_version.version_string(),
+            "<s>jpegli-redux</s> version: {}+g{} (libjpeg ABI {})",
+            jpegli_version.version_string(),
             sha_commit.chars().take(7).collect::<String>(),
-            jxl_version.lib_version()
+            jpegli_version.libjpeg_version
         );
     } else {
         cprintln!(
-            "<s>libjxl</s> version: {} (jpegli backend, compat {})",
-            jxl_version.version_string(),
-            jxl_version.lib_version()
+            "<s>jpegli-redux</s> version: {} (libjpeg ABI {})",
+            jpegli_version.version_string(),
+            jpegli_version.libjpeg_version
         );
     }
 

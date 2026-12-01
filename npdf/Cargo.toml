@@ -21,7 +21,7 @@ color-eyre.workspace = true
 thiserror.workspace = true
 
 tiny-poppler = { path = "../tiny-poppler" }
-simple-jpegli-enc = { path = "../simple-jpegli-enc" }
+jpegli-bridge.workspace = true
 lopdf.workspace = true
 flate2.workspace = true
 fast_image_resize.workspace = true

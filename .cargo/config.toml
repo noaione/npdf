@@ -1,0 +1,2 @@
+[env]
+JPEGLI_SRC = { value = "third_party/jpegli-redux", relative = true }

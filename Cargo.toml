@@ -3,7 +3,6 @@ resolver = "2"
 members = [
     "npdf",
     "tiny-poppler",
-    "simple-jpegli-enc",
 ]
 
 [workspace.package]
@@ -20,6 +19,7 @@ sha2 = "0.11.3"  # for hashing purposes
 hex = "0.4.3"
 
 # PDF and images
+jpegli-bridge = { git = "https://github.com/noaione/jixelli-python.git", rev = "0b54e1bae725ee2fafbdda845c8f09de4be823e0", package = "jpegli-bridge" }
 png = { version = "0.18.1", default-features = false, features = [
     "zlib-rs",
 ] }
