@@ -712,8 +712,8 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "jpegli-bridge"
-version = "0.0.4"
-source = "git+https://github.com/noaione/jixelli-python.git?rev=3b6d43a08f16c5fb2955aea6eeb7dc74dc6bd5e3#3b6d43a08f16c5fb2955aea6eeb7dc74dc6bd5e3"
+version = "0.0.5"
+source = "git+https://github.com/noaione/jixelli-python.git?rev=ed4a7ee1373f83d503b69fbfc4d9b0452cbbe5ee#ed4a7ee1373f83d503b69fbfc4d9b0452cbbe5ee"
 dependencies = [
  "cc",
  "cmake",
