@@ -407,7 +407,8 @@ fn emit_linker_flags(target: &str, sanitizer: Option<Sanitizer>) {
         "/usr/lib",
         "/usr/local/lib",
     ];
-    let some_commons = vec!["jpeg", "openjp2", "tiff"];
+    let jpeg_lib = if is_windows { "jpeg" } else { "turbojpeg" };
+    let some_commons = [jpeg_lib, "openjp2", "tiff"];
 
     if is_apple {
         emit_homebrew_search_hint("bzip2");
